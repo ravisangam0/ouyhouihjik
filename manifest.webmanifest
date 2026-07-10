@@ -1,0 +1,10 @@
+{
+  "name": "Fruit Forge Slice",
+  "short_name": "Fruit Slice",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "background_color": "#070914",
+  "theme_color": "#090b18",
+  "orientation": "any",
+  "description": "Offline mobile-friendly fruit cutting game."
+}

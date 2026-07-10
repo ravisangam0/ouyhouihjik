@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#090b18" />
+  <meta name="description" content="A lightweight mobile-friendly Fruit Ninja style canvas game built with vanilla JavaScript." />
+  <title>Fruit Forge Slice</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+</head>
+<body>
+  <main id="gameRoot" class="game-root" aria-label="Fruit Forge Slice game">
+    <div class="background-orbs" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <canvas id="gameCanvas" class="game-canvas" aria-label="Game canvas"></canvas>
+
+    <section id="hud" class="hud hidden" aria-label="Game heads up display">
+      <div class="hud-card score-card">
+        <span class="hud-label">Score</span>
+        <strong id="scoreValue">0</strong>
+      </div>
+      <div class="hud-card timer-card">
+        <span class="hud-label">Time</span>
+        <strong id="timerValue">90</strong>
+      </div>
+      <div class="hud-card combo-card">
+        <span class="hud-label">Combo</span>
+        <strong id="comboValue">0x</strong>
+      </div>
+      <div class="hud-card lives-card" aria-label="Lives remaining">
+        <span class="hud-label">Lives</span>
+        <strong id="livesValue">♥ ♥ ♥</strong>
+      </div>
+      <div class="hud-actions">
+        <button id="hudMuteButton" class="icon-button" type="button" aria-label="Mute sounds">🔊</button>
+        <button id="pauseButton" class="icon-button" type="button" aria-label="Pause game">Ⅱ</button>
+      </div>
+    </section>
+
+    <div id="countdownOverlay" class="countdown-overlay hidden" aria-live="assertive">
+      <div id="countdownNumber" class="countdown-number">3</div>
+      <div class="countdown-label">Get ready to slice</div>
+    </div>
+
+    <section id="menuScreen" class="screen" aria-label="Main menu">
+      <div class="glass-panel hero-panel">
+        <div class="brand-pill">60 FPS • Canvas • Offline</div>
+        <h1>Fruit Forge<br><span>Slice</span></h1>
+        <p class="subtitle">Swipe through flying fruit, chain combos, avoid bombs, and survive the timer.</p>
+        <div class="quick-stats" aria-label="Quick player statistics">
+          <div><span>Best</span><strong id="menuBestScore">0</strong></div>
+          <div><span>Wins</span><strong id="menuWins">0</strong></div>
+          <div><span>Accuracy</span><strong id="menuAccuracy">0%</strong></div>
+        </div>
+        <div class="button-row stacked-mobile">
+          <button id="startButton" class="primary-button" type="button">Start Game</button>
+          <button id="statsButton" class="secondary-button" type="button">Statistics</button>
+          <button id="menuMuteButton" class="secondary-button" type="button">Sound: On</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="screen hidden" aria-label="Paused screen">
+      <div class="glass-panel compact-panel">
+        <h2>Paused</h2>
+        <p class="subtitle">Your fruit storm is frozen.</p>
+        <div class="button-row stacked-mobile">
+          <button id="resumeButton" class="primary-button" type="button">Resume</button>
+          <button id="restartFromPauseButton" class="secondary-button" type="button">Restart</button>
+          <button id="pauseMenuButton" class="secondary-button" type="button">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameOverScreen" class="screen hidden" aria-label="Game over screen">
+      <div class="glass-panel compact-panel danger-panel">
+        <h2>Game Over</h2>
+        <p id="gameOverReason" class="subtitle">A bomb ended the run.</p>
+        <div class="result-grid">
+          <div><span>Score</span><strong id="gameOverScore">0</strong></div>
+          <div><span>Best Combo</span><strong id="gameOverCombo">0x</strong></div>
+          <div><span>Fruit Cut</span><strong id="gameOverFruit">0</strong></div>
+        </div>
+        <div class="button-row stacked-mobile">
+          <button id="retryButton" class="primary-button" type="button">Play Again</button>
+          <button id="gameOverMenuButton" class="secondary-button" type="button">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="victoryScreen" class="screen hidden" aria-label="Victory screen">
+      <div class="glass-panel compact-panel victory-panel">
+        <h2>Victory</h2>
+        <p class="subtitle">You survived the full fruit storm.</p>
+        <div class="result-grid">
+          <div><span>Score</span><strong id="victoryScore">0</strong></div>
+          <div><span>Longest Combo</span><strong id="victoryCombo">0x</strong></div>
+          <div><span>Accuracy</span><strong id="victoryAccuracy">0%</strong></div>
+        </div>
+        <div class="button-row stacked-mobile">
+          <button id="victoryRetryButton" class="primary-button" type="button">Play Again</button>
+          <button id="victoryMenuButton" class="secondary-button" type="button">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="statsScreen" class="screen hidden" aria-label="Statistics screen">
+      <div class="glass-panel stats-panel">
+        <h2>Player Statistics</h2>
+        <div id="statsGrid" class="stats-grid"></div>
+        <div class="button-row stacked-mobile">
+          <button id="statsBackButton" class="primary-button" type="button">Back</button>
+          <button id="resetStatsButton" class="secondary-button warning-button" type="button">Reset Stats</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/game.js" defer></script>
+</body>
+</html>
